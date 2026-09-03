@@ -1,0 +1,20 @@
+{
+  "name": "84codes",
+  "interface": {
+    "displayName": "84codes"
+  },
+  "plugins": [
+    {
+      "name": "gem",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gem"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

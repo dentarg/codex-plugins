@@ -1,0 +1,30 @@
+{
+  "name": "gem",
+  "version": "0.1.0",
+  "description": "Ruby gem helpers for safe, changelog-rich dependency bumps.",
+  "author": {
+    "name": "84codes",
+    "url": "https://github.com/84codes"
+  },
+  "homepage": "https://github.com/84codes/codex-plugins/tree/main/plugins/gem",
+  "repository": "https://github.com/84codes/codex-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ruby",
+    "bundler",
+    "gem",
+    "dependencies"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Gem",
+    "shortDescription": "Safely update Ruby gem dependencies.",
+    "longDescription": "Update Bundler dependencies with release notes, advisory checks, provenance gates, and optional commits.",
+    "developerName": "84codes",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": "Use $gem-bump to safely update a Ruby gem."
+  }
+}
