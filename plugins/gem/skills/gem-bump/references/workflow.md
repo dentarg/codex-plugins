@@ -25,13 +25,19 @@ Perform the following steps for one gem at a time.
 ### 1. Resolve versions
 
 Read the installed version directly from `Gemfile.lock`, without invoking
-Bundler:
+Bundler. Set `gem` to the requested gem name:
 
 ```sh
-awk -v gem="GEM_NAME" \
-  '$1 == gem && $2 ~ /^\(/ { version=$2; gsub(/[()]/, "", version); print version; exit }' \
-  Gemfile.lock
+gem='GEM_NAME'
+grep -F -- "    $gem (" Gemfile.lock | \
+  grep -oE '^    [^ ]+ \([^-)]+' | cut -d '(' -f 2 | sort -u
 ```
+
+Match the gem name literally and only consider spec entries indented four
+spaces, not nested dependency requirements. Strip platform suffixes and
+CRLF line endings; deduplicate versions across platforms. If no version or
+more than one distinct version is found, resolve the ambiguity before
+continuing.
 
 Run `bundle outdated --strict --no-pre --filter-strict GEM_NAME` and parse the
 named columns rather than assuming fixed spacing. The `Latest` value is the
