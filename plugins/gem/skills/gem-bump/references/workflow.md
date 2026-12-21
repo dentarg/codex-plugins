@@ -54,8 +54,10 @@ candidate version. Abort this gem without side effects if either gate fails:
   seven full days old. A same-turn, gem-specific user instruction may override
   this gate.
 - **Tag match:** Get `source_code_uri`, falling back to `homepage_uri`, from
-  `https://rubygems.org/api/v1/gems/GEM_NAME.json`. Require a matching upstream
-  `vVERSION` or `VERSION` tag whose commit timestamp is within 24 hours of the
+  `https://rubygems.org/api/v1/gems/GEM_NAME.json`. Require an upstream tag
+  matching exactly `vVERSION`, `VERSION`, or `GEM_NAME-VERSION`. Use the exact
+  RubyGems name for `GEM_NAME` (for example, `addressable-2.10.0`). For all
+  three formats, the tag's commit timestamp must be within 24 hours of the
   RubyGems timestamp. A same-turn, gem-specific user instruction may override
   a missing tag or timestamp mismatch.
 
