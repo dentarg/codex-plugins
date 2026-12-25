@@ -92,9 +92,28 @@ For the primary and every transitive bump:
 1. Use the RubyGems versions API to enumerate releases newer than the old
    version and no newer than the new version.
 2. Find the upstream repository and its actual release-tag convention.
-3. Browse the corresponding upstream release pages and summarize security
-   fixes first, then breaking changes, then other notable changes. Do not claim
-   a release note exists when the upstream project did not publish one.
+3. For each release, look for maintainer-written notes in the tagged release
+   and the gem's published changelog. An empty GitHub or GitLab Releases list
+   does not establish that notes are missing.
+
+   - Read `changelog_uri` from the release's RubyGems metadata. If needed, use
+     `https://rubygems.org/api/v2/rubygems/GEM_NAME/versions/VERSION.json`
+     and fall back to the gem's current metadata for discovery.
+   - If the URL points to an index, follow its fragment and resolve relative
+     links against the page URL. Look for an exact version link or heading.
+     For example, HTTPX's `#release-notes` index links 1.10.0 to
+     https://honeyryderchuck.gitlab.io/httpx/rdoc/files/doc/release_notes/1_10_0_md.html
+   - If still missing, check `documentation_uri`, `homepage_uri`, and the
+     upstream tree at the release tag for changelogs, history files, and
+     per-version notes such as `doc/release_notes/`. Follow published links
+     instead of assuming a filename convention.
+   - Verify the project and version on the destination page or in the tagged
+     file. Cite the direct URL or version anchor. For a shared changelog,
+     summarize only the matching section. If verification fails, report the
+     gap and label any source comparison separately.
+
+   Summarize security fixes first, then breaking changes, then other notable
+   changes. These sources do not replace the supply-chain checks.
 4. Query
    `https://api.github.com/advisories?ecosystem=rubygems&affects=GEM_NAME`.
    Report advisories fixed by the bump and, separately, advisories that still
@@ -118,7 +137,9 @@ permission required by the repository instructions.
 
 When the user explicitly requested commits, create one commit for the primary
 gem and all transitive changes it caused. Stage only `Gemfile.lock`. Follow the
-repository's commit-message instructions; where compatible, use this content:
+repository's commit-message instructions. Use plain URLs without Markdown
+link syntax.
+Where compatible, use this content:
 
 ```text
 Bump GEM_NAME OLD_VERSION -> NEW_VERSION

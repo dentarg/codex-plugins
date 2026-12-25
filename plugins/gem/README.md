@@ -29,6 +29,11 @@ For each gem, the skill:
 5. Runs the project's tests.
 6. Creates a changelog-rich commit only when explicitly requested.
 
+For primary and transitive gems, the skill checks RubyGems changelog links,
+published documentation, and tagged source files alongside upstream releases.
+It follows version indexes such as [HTTPX release notes](https://honeyryderchuck.gitlab.io/httpx/#release-notes)
+and cites the verified page for each version.
+
 Gate overrides must name the gem and be given in the same request, for example:
 
 ```text
